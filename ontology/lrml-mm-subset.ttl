@@ -3,13 +3,6 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dct:    <http://purl.org/dc/terms/> .
 
-# Sottoinsieme del metamodello LegalRuleML (OASIS Standard, 30 agosto 2021),
-# ridichiarato in OWL 2 perché il metamodello ufficiale è pubblicato in RDFS
-# (rdfs:Class, senza intestazione owl:Ontology) e non è importabile come tale.
-# Gli IRI sono quelli dei file RDFS ufficiali (xml:base .../ns/v1.0/metamodel).
-# Ogni entità rinvia con rdfs:isDefinedBy al file di provenienza.
-# Le superclassi del modulo rulemm (Atom, LogicalFormula, Term) sono omesse.
-
 <https://w3id.org/t3-align/lrml-mm-subset>
     a owl:Ontology ;
     dct:title "Sottoinsieme OWL del metamodello LegalRuleML usato per la Tavola 3"@it ;
