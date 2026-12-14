@@ -1,0 +1,56 @@
+COERENTE: lrml-mm-subset.ttl, t3-align.ttl, casi.ttl
+Classi insoddisfacibili: nessuna
+
+==============================================================================
+CQ1 - Da quali disposizioni, e di quali fonti, è espresso ciascun nucleo di tutela?
+------------------------------------------------------------------------------
+Divieto di discriminazione nell'occupazione (dir. 2000/78/CE) | Dir. 2000/78/CE, art. 2 | Direttiva 2000/78/CE
+Divieto di usare il sesso come fattore di calcolo di premi e prestazioni | Dir. 2004/113/CE, art. 5, par. 1 | Direttiva 2004/113/CE
+Eguaglianza sostanziale | Art. 3, secondo comma, Cost. | Costituzione della Repubblica italiana
+Parità di trattamento senza distinzione di sesso | Art. 23 CDFUE | Carta dei diritti fondamentali dell'Unione europea
+Parità di trattamento senza distinzione di sesso | Art. 3, primo comma, Cost. | Costituzione della Repubblica italiana
+Parità di trattamento senza distinzione di sesso | Dir. 2006/54/CE, art. 14 | Direttiva 2006/54/CE
+Parità retributiva per uno stesso lavoro o per un lavoro di pari valore | Art. 157 TFUE | Trattato sul funzionamento dell'Unione europea
+Parità retributiva per uno stesso lavoro o per un lavoro di pari valore | Dir. (UE) 2023/970, art. 3, par. 2, lett. e) | Direttiva (UE) 2023/970
+Protezione contro le ritorsioni | Dir. 2006/54/CE, art. 24 (vittimizzazione) | Direttiva 2006/54/CE
+
+==============================================================================
+CQ2 - Quale posizione deontica formalizza ciascun nucleo, e chi ne sono titolare e controparte?
+------------------------------------------------------------------------------
+Divieto di usare il sesso come fattore di calcolo di premi e prestazioni | Divieto di premi differenziati per sesso | Prohibition | assicuratore | 
+Eguaglianza sostanziale | Obbligo di rimuovere gli ostacoli (art. 3, secondo comma, Cost.) | Obligation | Repubblica (art. 3, secondo comma, Cost.) | 
+Parità di trattamento senza distinzione di sesso | Divieto di discriminazione fondata sul sesso | Prohibition | datore di lavoro / autore del trattamento | lavoratrice o lavoratore / persona tutelata
+Parità di trattamento senza distinzione di sesso | Divieto di discriminazione indiretta | Prohibition | datore di lavoro / autore del trattamento | lavoratrice o lavoratore / persona tutelata
+Parità retributiva per uno stesso lavoro o per un lavoro di pari valore | Obbligo di parità retributiva | Obligation | datore di lavoro / autore del trattamento | lavoratrice o lavoratore / persona tutelata
+Protezione contro le ritorsioni | Divieto di ritorsioni | Prohibition | datore di lavoro / autore del trattamento | lavoratrice o lavoratore / persona tutelata
+
+==============================================================================
+CQ3 - Quali eccezioni prevalgono su quale regola, a quale condizione, e ogni eccezione ha il suo Override?
+------------------------------------------------------------------------------
+Permesso di adottare azioni positive | Divieto di discriminazione fondata sul sesso | OV_AzioniPositive |  | 
+Finalità legittima con mezzi appropriati e necessari | Divieto di discriminazione indiretta | OV_GiustificazioneOggettiva | la disposizione, il criterio o la prassi sono oggettivamente giustificati da una finalità legittima e i mezzi impiegati per il suo conseguimento sono appropriati e necessari | 
+Deroga attuariale (art. 5, par. 2) | Divieto di premi differenziati per sesso | OV_DerogaAttuariale | il sesso è un fattore determinante nella valutazione dei rischi, sulla base di dati attuariali e statistici pertinenti e accurati | 2012-12-20T00:00:00+00:00
+
+==============================================================================
+CQ4 - Quali collegamenti la giurisprudenza ha escluso, e da quale decisione?
+------------------------------------------------------------------------------
+Divieto di discriminazione nell'occupazione (dir. 2000/78/CE) | proteggeContro | Discriminazione intersezionale | escluso dalla giurisprudenza | Corte giust., Prima Sezione, 24 novembre 2016, C-443/15, Parris, ECLI:EU:C:2016:897
+Parità retributiva per uno stesso lavoro o per un lavoro di pari valore | proteggeContro | Discriminazione intersezionale | espresso nella fonte | Dir. (UE) 2023/970, art. 3, par. 2, lett. e)
+
+==============================================================================
+CQ5 - Quali disposizioni sono state dichiarate invalide, da quale decisione e con effetto da quando?
+------------------------------------------------------------------------------
+Dir. 2004/113/CE, art. 5, par. 2 | Corte giust., Grande Sezione, 1° marzo 2011, C-236/09, Test-Achats, ECLI:EU:C:2011:100 | 2012-12-21T00:00:00+00:00 | Ann_TestAchats
+
+==============================================================================
+CQ6 - In quali casi il fattore che fonda la distinzione non è una caratteristica della persona lesa?
+------------------------------------------------------------------------------
+Caso Coleman | Disabilità | S. Coleman (ricorrente) | Discriminazione per associazione | Corte giust., Grande Sezione, 17 luglio 2008, C-303/06, Coleman, ECLI:EU:C:2008:415
+
+==============================================================================
+CQ7 - Quali tipi deontici di LKIF-Core il reasoner attribuisce ai nuclei (assiomi ereditati)?
+------------------------------------------------------------------------------
+Eguaglianza sostanziale | Obligation, Prohibition
+Parità di trattamento senza distinzione di sesso | Obligative_Right
+Parità retributiva per uno stesso lavoro o per un lavoro di pari valore | Obligative_Right
+Protezione contro le ritorsioni | Immunity

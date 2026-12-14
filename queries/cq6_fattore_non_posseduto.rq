@@ -1,0 +1,10 @@
+# CQ6 - In quali casi il fattore che fonda la distinzione non è una caratteristica della persona lesa?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?caso ?fattore ?personaLesa ?qualificazione ?nozioneElaborataDa WHERE {
+  ?f t3:fondaLaDistinzione ?c . ?c t3:personaLesa ?p .
+  FILTER NOT EXISTS { ?p t3:possiedeCaratteristica ?f }
+  ?c rdfs:label ?caso . ?f rdfs:label ?fattore . ?p rdfs:label ?personaLesa .
+  OPTIONAL { ?c t3:eQualificatoCome ?q . ?q rdfs:label ?qualificazione .
+             OPTIONAL { ?s t3:elabora ?q . ?s rdfs:label ?nozioneElaborataDa } }
+}

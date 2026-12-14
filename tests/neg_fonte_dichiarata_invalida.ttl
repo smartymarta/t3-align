@@ -1,0 +1,5 @@
+# Atteso: INCOERENTE. Si dichiara invalida una disposizione, non una fonte (codominio di dichiara_invalida).
+@prefix t3: <https://w3id.org/t3-align#> .
+@prefix x: <https://w3id.org/t3-align/test#> .
+x:direttiva a t3:FonteGiuridica .
+x:sentenza a t3:FonteGiuridica ; t3:dichiaraInvalida x:direttiva .

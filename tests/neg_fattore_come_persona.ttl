@@ -1,0 +1,5 @@
+# Atteso: INCOERENTE. Il fattore protetto è criterio della norma, non persona (Coleman).
+@prefix t3: <https://w3id.org/t3-align#> .
+@prefix la: <http://www.estrellaproject.org/lkif-core/legal-action.owl#> .
+@prefix x: <https://w3id.org/t3-align/test#> .
+x:disabilita a t3:FattoreProtetto , la:Natural_Person .

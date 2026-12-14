@@ -1,0 +1,5 @@
+OK       tests/neg_doppio_stato_epistemico.ttl (incoerenza rilevata)
+OK       tests/neg_fattispecie_come_caso.ttl (incoerenza rilevata)
+OK       tests/neg_fattore_come_persona.ttl (incoerenza rilevata)
+OK       tests/neg_fonte_dichiarata_invalida.ttl (incoerenza rilevata)
+OK       tests/neg_prescrittivo_e_costitutivo.ttl (incoerenza rilevata)

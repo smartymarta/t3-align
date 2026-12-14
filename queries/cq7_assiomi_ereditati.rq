@@ -1,0 +1,9 @@
+# CQ7 - Quali tipi deontici di LKIF-Core il reasoner attribuisce ai nuclei (assiomi ereditati)?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX norm: <http://www.estrellaproject.org/lkif-core/norm.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nucleo (GROUP_CONCAT(DISTINCT ?t; separator=", ") AS ?tipiLKIF) WHERE {
+  ?n a t3:NucleoDiTutela ; rdfs:label ?nucleo ; a ?c .
+  FILTER(?c IN (norm:Obligation, norm:Prohibition, norm:Permission, norm:Right, norm:Obligative_Right, norm:Immunity, norm:Hohfeldian_Power))
+  BIND(STRAFTER(STR(?c), "#") AS ?t)
+} GROUP BY ?nucleo ORDER BY ?nucleo

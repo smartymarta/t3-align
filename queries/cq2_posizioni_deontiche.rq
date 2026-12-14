@@ -1,0 +1,12 @@
+# CQ2 - Quale posizione deontica formalizza ciascun nucleo, e chi ne sono titolare e controparte?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nucleo ?regola ?tipo ?titolare ?controparte WHERE {
+  ?n a t3:NucleoDiTutela ; rdfs:label ?nucleo ; t3:eFormalizzatoDa ?r .
+  ?r t3:haSpecificazioneDeontica ?ds ; rdfs:label ?regola .
+  ?ds a ?c . FILTER(?c IN (lrmlmm:Obligation, lrmlmm:Prohibition, lrmlmm:Permission, lrmlmm:Right))
+  BIND(STRAFTER(STR(?c), "#") AS ?tipo)
+  OPTIONAL { ?ds lrmlmm:Bearer ?b . ?b rdfs:label ?titolare }
+  OPTIONAL { ?ds lrmlmm:AuxiliaryParty ?a . ?a rdfs:label ?controparte }
+} ORDER BY ?nucleo

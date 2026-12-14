@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se usi questo modulo, citalo come indicato di seguito."
+title: "T3-align: allineamento della Tavola 3 a LKIF-Core e LegalRuleML"
+version: 0.1.0
+date-released: 2026-12-11
+license: CC-BY-4.0
+authors:
+  - family-names: Tamborini
+    given-names: Marta
+    affiliation: "Università degli Studi di Milano"
+keywords:
+  - legal ontology
+  - LKIF-Core
+  - LegalRuleML
+  - anti-discrimination law
+  - deontic modelling

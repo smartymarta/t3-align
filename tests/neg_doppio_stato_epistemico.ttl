@@ -1,0 +1,4 @@
+# Atteso: INCOERENTE. Una stessa asserzione non può essere insieme espressa nella fonte ed esclusa dalla giurisprudenza (Parris).
+@prefix t3: <https://w3id.org/t3-align#> .
+@prefix x: <https://w3id.org/t3-align/test#> .
+x:a1 a t3:Asserzione ; t3:statoEpistemico t3:EspressoNellaFonte , t3:EsclusoDallaGiurisprudenza .

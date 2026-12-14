@@ -1,0 +1,4 @@
+# Atteso: INCOERENTE. Disgiunzione ereditata dal metamodello LegalRuleML: uno statement non è insieme prescrittivo e costitutivo.
+@prefix lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#> .
+@prefix ex: <https://w3id.org/tamborini/t3/test#> .
+ex:s1 a lrmlmm:PrescriptiveStatement , lrmlmm:ConstitutiveStatement .

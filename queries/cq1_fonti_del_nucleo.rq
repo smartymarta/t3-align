@@ -1,0 +1,7 @@
+# CQ1 - Da quali disposizioni, e di quali fonti, è espresso ciascun nucleo di tutela?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nucleo ?disposizione ?fonte WHERE {
+  ?n a t3:NucleoDiTutela ; t3:eEspressoDa ?d ; rdfs:label ?nucleo .
+  ?f t3:comprende ?d . ?d rdfs:label ?disposizione . ?f rdfs:label ?fonte .
+} ORDER BY ?nucleo ?disposizione

@@ -1,0 +1,105 @@
+@prefix lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+# Sottoinsieme del metamodello LegalRuleML (OASIS Standard, 30 agosto 2021),
+# ridichiarato in OWL 2 perché il metamodello ufficiale è pubblicato in RDFS
+# (rdfs:Class, senza intestazione owl:Ontology) e non è importabile come tale.
+# Gli IRI sono quelli dei file RDFS ufficiali (xml:base .../ns/v1.0/metamodel).
+# Ogni entità rinvia con rdfs:isDefinedBy al file di provenienza.
+# Le superclassi del modulo rulemm (Atom, LogicalFormula, Term) sono omesse.
+
+<https://w3id.org/t3-align/lrml-mm-subset>
+    a owl:Ontology ;
+    dct:title "Sottoinsieme OWL del metamodello LegalRuleML usato per la Tavola 3"@it ;
+    dct:source <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/> .
+
+# --- statement.rdf -----------------------------------------------------------
+
+lrmlmm:Statement a owl:Class ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:RuleStatement a owl:Class ; rdfs:subClassOf lrmlmm:Statement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:LogicalFormulaStatement a owl:Class ; rdfs:subClassOf lrmlmm:Statement ;
+    owl:disjointWith lrmlmm:RuleStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:PrescriptiveStatement a owl:Class ; rdfs:subClassOf lrmlmm:RuleStatement ;
+    owl:disjointWith lrmlmm:ConstitutiveStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:ConstitutiveStatement a owl:Class ; rdfs:subClassOf lrmlmm:RuleStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:FactualStatement a owl:Class ; rdfs:subClassOf lrmlmm:LogicalFormulaStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:PenaltyStatement a owl:Class ; rdfs:subClassOf lrmlmm:LogicalFormulaStatement ;
+    owl:disjointWith lrmlmm:FactualStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:ReparationStatement a owl:Class ; rdfs:subClassOf lrmlmm:LogicalFormulaStatement ;
+    owl:disjointWith lrmlmm:FactualStatement , lrmlmm:PenaltyStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+lrmlmm:OverrideStatement a owl:Class ; rdfs:subClassOf lrmlmm:LogicalFormulaStatement ;
+    owl:disjointWith lrmlmm:FactualStatement , lrmlmm:PenaltyStatement , lrmlmm:ReparationStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/statement.rdf> .
+
+# --- deontic.rdf -------------------------------------------------------------
+
+lrmlmm:DeonticSpecification a owl:Class ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+
+lrmlmm:Obligation  a owl:Class ; rdfs:subClassOf lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Prohibition a owl:Class ; rdfs:subClassOf lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Permission  a owl:Class ; rdfs:subClassOf lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Right       a owl:Class ; rdfs:subClassOf lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Violation   a owl:Class ; rdfs:subClassOf lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Reparation  a owl:Class ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+
+lrmlmm:DeonticRole a owl:ObjectProperty ; rdfs:domain lrmlmm:DeonticSpecification ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:Bearer a owl:ObjectProperty ; rdfs:subPropertyOf lrmlmm:DeonticRole ;
+    rdfs:comment "Titolare della posizione deontica."@it ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:AuxiliaryParty a owl:ObjectProperty ; rdfs:subPropertyOf lrmlmm:DeonticRole ;
+    rdfs:comment "Controparte (beneficiario) della posizione deontica."@it ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:toPrescriptiveStatement a owl:ObjectProperty ;
+    rdfs:domain lrmlmm:Reparation ; rdfs:range lrmlmm:PrescriptiveStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+lrmlmm:appliesPenalty a owl:ObjectProperty ;
+    rdfs:domain lrmlmm:Reparation ; rdfs:range lrmlmm:PenaltyStatement ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/deontic.rdf> .
+
+# --- defeasible.rdf ----------------------------------------------------------
+
+lrmlmm:Override a owl:Class ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:over  a owl:ObjectProperty ; rdfs:domain lrmlmm:Override ; rdfs:range lrmlmm:Statement ;
+    rdfs:comment "Lo statement che prevale."@it ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:under a owl:ObjectProperty ; rdfs:domain lrmlmm:Override ; rdfs:range lrmlmm:Statement ;
+    rdfs:comment "Lo statement che soccombe."@it ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+
+lrmlmm:Strength a owl:Class ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:StrictStrength     a owl:Class ; rdfs:subClassOf lrmlmm:Strength ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:DefeasibleStrength a owl:Class ; rdfs:subClassOf lrmlmm:Strength ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:Defeater           a owl:Class ; rdfs:subClassOf lrmlmm:Strength ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .
+lrmlmm:hasStrength a owl:ObjectProperty ; rdfs:domain lrmlmm:Statement ; rdfs:range lrmlmm:Strength ;
+    rdfs:isDefinedBy <https://docs.oasis-open.org/legalruleml/legalruleml-core-spec/v1.0/os/rdfs/defeasible.rdf> .

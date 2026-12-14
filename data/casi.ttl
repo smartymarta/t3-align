@@ -1,0 +1,263 @@
+@prefix t3:     <https://w3id.org/t3-align#> .
+@prefix d:      <https://w3id.org/t3-align/data#> .
+@prefix norm:   <http://www.estrellaproject.org/lkif-core/norm.owl#> .
+@prefix la:     <http://www.estrellaproject.org/lkif-core/legal-action.owl#> .
+@prefix lr:     <http://www.estrellaproject.org/lkif-core/legal-role.owl#> .
+@prefix tm:     <http://www.estrellaproject.org/lkif-core/time-modification.owl#> .
+@prefix lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================================
+# Istanze: fonti della Tavola 3, tipizzazione deontica dei nuclei e tre casi
+# della Corte di giustizia (Coleman, Test-Achats, Parris).
+# Le scelte interpretative sono commentate accanto all'istanza.
+# =============================================================================
+
+<https://w3id.org/t3-align/data> a owl:Ontology ;
+    owl:imports <https://w3id.org/t3-align> .
+
+# -----------------------------------------------------------------------------
+# Fonti
+# -----------------------------------------------------------------------------
+d:Costituzione a t3:FonteGiuridica , owl:NamedIndividual ; rdfs:label "Costituzione della Repubblica italiana"@it .
+d:TFUE         a t3:FonteGiuridica , norm:Treaty ; rdfs:label "Trattato sul funzionamento dell'Unione europea"@it .
+d:CDFUE        a t3:FonteGiuridica ; rdfs:label "Carta dei diritti fondamentali dell'Unione europea"@it .
+d:Dir2006_54   a t3:FonteGiuridica , norm:Directive ; rdfs:label "Direttiva 2006/54/CE"@it .
+d:Dir2000_78   a t3:FonteGiuridica , norm:Directive ; rdfs:label "Direttiva 2000/78/CE"@it .
+d:Dir2004_113  a t3:FonteGiuridica , norm:Directive ; rdfs:label "Direttiva 2004/113/CE"@it .
+d:Dir2023_970  a t3:FonteGiuridica , norm:Directive ; rdfs:label "Direttiva (UE) 2023/970"@it .
+
+d:Coleman     a t3:FonteGiuridica , norm:Precedent ;
+    rdfs:label "Corte giust., Grande Sezione, 17 luglio 2008, C-303/06, Coleman, ECLI:EU:C:2008:415"@it .
+d:TestAchats  a t3:FonteGiuridica , norm:Precedent ;
+    rdfs:label "Corte giust., Grande Sezione, 1° marzo 2011, C-236/09, Test-Achats, ECLI:EU:C:2011:100"@it .
+d:Parris      a t3:FonteGiuridica , norm:Precedent ;
+    rdfs:label "Corte giust., Prima Sezione, 24 novembre 2016, C-443/15, Parris, ECLI:EU:C:2016:897"@it .
+
+d:Dir2023_970 t3:rafforza d:Dir2006_54 .
+
+# -----------------------------------------------------------------------------
+# Disposizioni
+# -----------------------------------------------------------------------------
+d:Cost_art3_c1 a t3:Disposizione ; rdfs:label "Art. 3, primo comma, Cost."@it .
+d:Cost_art3_c2 a t3:Disposizione ; rdfs:label "Art. 3, secondo comma, Cost."@it .
+d:TFUE_art157  a t3:Disposizione ; rdfs:label "Art. 157 TFUE"@it .
+d:CDFUE_art23  a t3:Disposizione ; rdfs:label "Art. 23 CDFUE"@it .
+d:D2006_54_art2_1_b a t3:Disposizione , norm:Definitional_Expression ;
+    rdfs:label "Dir. 2006/54/CE, art. 2, par. 1, lett. b) (discriminazione indiretta)"@it .
+d:D2006_54_art14 a t3:Disposizione ; rdfs:label "Dir. 2006/54/CE, art. 14"@it .
+d:D2006_54_art24 a t3:Disposizione ; rdfs:label "Dir. 2006/54/CE, art. 24 (vittimizzazione)"@it .
+d:D2000_78_art2 a t3:Disposizione ; rdfs:label "Dir. 2000/78/CE, art. 2"@it .
+d:D2004_113_art5_1 a t3:Disposizione ; rdfs:label "Dir. 2004/113/CE, art. 5, par. 1"@it .
+d:D2004_113_art5_2 a t3:Disposizione ; rdfs:label "Dir. 2004/113/CE, art. 5, par. 2"@it .
+d:D2023_970_art3_2_e a t3:Disposizione , norm:Definitional_Expression ;
+    rdfs:label "Dir. (UE) 2023/970, art. 3, par. 2, lett. e)"@it .
+
+d:Costituzione t3:comprende d:Cost_art3_c1 , d:Cost_art3_c2 .
+d:TFUE         t3:comprende d:TFUE_art157 .
+d:CDFUE        t3:comprende d:CDFUE_art23 .
+d:Dir2006_54   t3:comprende d:D2006_54_art2_1_b , d:D2006_54_art14 , d:D2006_54_art24 .
+d:Dir2000_78   t3:comprende d:D2000_78_art2 .
+d:Dir2004_113  t3:comprende d:D2004_113_art5_1 , d:D2004_113_art5_2 .
+d:Dir2023_970  t3:comprende d:D2023_970_art3_2_e .
+
+# -----------------------------------------------------------------------------
+# Ruoli (titolari e controparti delle posizioni deontiche)
+# -----------------------------------------------------------------------------
+d:Repubblica        a la:Public_Body ; rdfs:label "Repubblica (art. 3, secondo comma, Cost.)"@it .
+d:DatoreDiLavoro    a lr:Legal_Role ; rdfs:label "datore di lavoro / autore del trattamento"@it .
+d:PersonaTutelata   a lr:Legal_Role ; rdfs:label "lavoratrice o lavoratore / persona tutelata"@it .
+d:LegislatoreOStato a la:Public_Body ; rdfs:label "legislatore o Stato membro"@it .
+d:Assicuratore      a lr:Legal_Role ; rdfs:label "assicuratore"@it .
+
+# -----------------------------------------------------------------------------
+# Nuclei di tutela: livello concettuale (LKIF) e livello delle regole (LegalRuleML)
+# -----------------------------------------------------------------------------
+
+# Parità di trattamento senza distinzione di sesso.
+# LKIF: diritto correlato a un obbligo diretto (Obligative_Right).
+# LegalRuleML: divieto in capo a chi tratta, a favore della persona tutelata.
+d:N_ParitaTrattamento a t3:NucleoDiTutela , norm:Obligative_Right ;
+    rdfs:label "Parità di trattamento senza distinzione di sesso"@it ;
+    t3:eEspressoDa d:Cost_art3_c1 , d:CDFUE_art23 , d:D2006_54_art14 ;
+    t3:eFormalizzatoDa d:R_DivietoDiscriminazione .
+d:R_DivietoDiscriminazione a lrmlmm:PrescriptiveStatement ; rdfs:label "Divieto di discriminazione fondata sul sesso"@it ;
+    t3:haSpecificazioneDeontica d:DS_DivietoDiscriminazione .
+d:DS_DivietoDiscriminazione a lrmlmm:Prohibition ;
+    lrmlmm:Bearer d:DatoreDiLavoro ; lrmlmm:AuxiliaryParty d:PersonaTutelata .
+
+# Eguaglianza sostanziale (art. 3, secondo comma, Cost.).
+# Scelta: obbligo in capo alla Repubblica. Alternativa scartata: norma di scopo
+# non traducibile in una posizione deontica (v. tesi, cap. V, § 4.2).
+d:N_EguaglianzaSostanziale a t3:NucleoDiTutela , norm:Obligation ;
+    rdfs:label "Eguaglianza sostanziale"@it ;
+    t3:eEspressoDa d:Cost_art3_c2 ;
+    t3:eFormalizzatoDa d:R_RimozioneOstacoli .
+d:R_RimozioneOstacoli a lrmlmm:PrescriptiveStatement ; rdfs:label "Obbligo di rimuovere gli ostacoli (art. 3, secondo comma, Cost.)"@it ;
+    t3:haSpecificazioneDeontica d:DS_RimozioneOstacoli .
+d:DS_RimozioneOstacoli a lrmlmm:Obligation ; lrmlmm:Bearer d:Repubblica .
+
+# Parità retributiva (art. 157 TFUE).
+d:N_ParitaRetributiva a t3:NucleoDiTutela , norm:Obligative_Right ;
+    rdfs:label "Parità retributiva per uno stesso lavoro o per un lavoro di pari valore"@it ;
+    t3:eEspressoDa d:TFUE_art157 ;
+    t3:eFormalizzatoDa d:R_ParitaRetributiva .
+d:R_ParitaRetributiva a lrmlmm:PrescriptiveStatement ; rdfs:label "Obbligo di parità retributiva"@it ;
+    t3:haSpecificazioneDeontica d:DS_ParitaRetributiva .
+d:DS_ParitaRetributiva a lrmlmm:Obligation ;
+    lrmlmm:Bearer d:DatoreDiLavoro ; lrmlmm:AuxiliaryParty d:PersonaTutelata .
+
+# Protezione contro le ritorsioni (vittimizzazione).
+# LKIF: immunità; LegalRuleML non ha l'immunità e la rende come divieto
+# in capo al datore: il secondo livello perde una distinzione hohfeldiana.
+d:N_Ritorsioni a t3:NucleoDiTutela , norm:Immunity ;
+    rdfs:label "Protezione contro le ritorsioni"@it ;
+    t3:eEspressoDa d:D2006_54_art24 ;
+    t3:eFormalizzatoDa d:R_DivietoRitorsioni .
+d:R_DivietoRitorsioni a lrmlmm:PrescriptiveStatement ; rdfs:label "Divieto di ritorsioni"@it ;
+    t3:haSpecificazioneDeontica d:DS_DivietoRitorsioni .
+d:DS_DivietoRitorsioni a lrmlmm:Prohibition ;
+    lrmlmm:Bearer d:DatoreDiLavoro ; lrmlmm:AuxiliaryParty d:PersonaTutelata .
+
+# Azioni positive: permesso come eccezione esplicita al divieto.
+d:M_AzioniPositive a t3:MisuraDiEguaglianzaSostanziale ;
+    rdfs:label "Azioni positive"@it ;
+    t3:eAutorizzataDa d:R_AzioniPositive .
+d:R_AzioniPositive a lrmlmm:PrescriptiveStatement , t3:Eccezione ; rdfs:label "Permesso di adottare azioni positive"@it ;
+    t3:haSpecificazioneDeontica d:DS_AzioniPositive ;
+    t3:eEccezioneA d:R_DivietoDiscriminazione .
+d:DS_AzioniPositive a lrmlmm:Permission ; lrmlmm:Bearer d:LegislatoreOStato .
+d:OV_AzioniPositive a lrmlmm:Override ;
+    lrmlmm:over d:R_AzioniPositive ; lrmlmm:under d:R_DivietoDiscriminazione .
+
+# Rimedi
+d:Rim_TutelaGiurisdizionale a t3:PotereDiAzione ; rdfs:label "Tutela giurisdizionale (art. 47 CDFUE; art. 17 dir. 2006/54/CE)"@it .
+d:Rim_Risarcimento a t3:RimedioRiparatorio ; rdfs:label "Risarcimento o riparazione (art. 18 dir. 2006/54/CE)"@it .
+
+# -----------------------------------------------------------------------------
+# Fattispecie e discriminazione indiretta (eccezione con prevalenza)
+# -----------------------------------------------------------------------------
+d:F_DiscrDiretta     a t3:FattispecieDiscriminatoria ; rdfs:label "Discriminazione diretta"@it .
+d:F_DiscrIndiretta   a t3:FattispecieDiscriminatoria ; rdfs:label "Discriminazione indiretta"@it .
+d:F_DiscrAssociazione a t3:FattispecieDiscriminatoria ; rdfs:label "Discriminazione per associazione"@it ;
+    t3:specifica d:F_DiscrDiretta .
+d:F_DiscrIntersezionale a t3:FattispecieDiscriminatoria ; rdfs:label "Discriminazione intersezionale"@it .
+
+d:N_ParitaTrattamento t3:proteggeContro d:F_DiscrDiretta , d:F_DiscrIndiretta .
+
+# Definizione (statement costitutivo) e divieto (statement prescrittivo).
+d:R_DefDiscrIndiretta a lrmlmm:ConstitutiveStatement ;
+    rdfs:label "Definizione di discriminazione indiretta (art. 2, par. 1, lett. b), dir. 2006/54/CE)"@it .
+d:R_DivietoDiscrIndiretta a lrmlmm:PrescriptiveStatement ; rdfs:label "Divieto di discriminazione indiretta"@it ;
+    t3:haSpecificazioneDeontica d:DS_DivietoDiscrIndiretta .
+d:DS_DivietoDiscrIndiretta a lrmlmm:Prohibition ;
+    lrmlmm:Bearer d:DatoreDiLavoro ; lrmlmm:AuxiliaryParty d:PersonaTutelata .
+d:N_ParitaTrattamento t3:eFormalizzatoDa d:R_DefDiscrIndiretta , d:R_DivietoDiscrIndiretta .
+
+# Giustificazione oggettiva: eccezione defettibile che prevale sul divieto.
+# Scelta: Override, perché il riparto dell'onere della prova (art. 19
+# dir. 2006/54/CE) presume la discriminazione e lascia al convenuto la prova
+# della giustificazione. Alternativa: elemento negativo della definizione.
+d:R_GiustificazioneOggettiva a lrmlmm:PrescriptiveStatement , t3:Eccezione ;
+    rdfs:label "Finalità legittima con mezzi appropriati e necessari"@it ;
+    t3:haSpecificazioneDeontica d:DS_GiustificazioneOggettiva ;
+    t3:eEccezioneA d:R_DivietoDiscrIndiretta .
+d:DS_GiustificazioneOggettiva a lrmlmm:Permission ; lrmlmm:Bearer d:DatoreDiLavoro .
+d:OV_GiustificazioneOggettiva a lrmlmm:Override ;
+    lrmlmm:over d:R_GiustificazioneOggettiva ; lrmlmm:under d:R_DivietoDiscrIndiretta .
+d:A_GiustificazioneOggettiva a t3:Asserzione ;
+    t3:soggetto d:R_GiustificazioneOggettiva ; t3:predicato t3:eEccezioneA ; t3:oggetto d:R_DivietoDiscrIndiretta ;
+    t3:statoEpistemico t3:EspressoNellaFonte ;
+    t3:condizione "la disposizione, il criterio o la prassi sono oggettivamente giustificati da una finalità legittima e i mezzi impiegati per il suo conseguimento sono appropriati e necessari" ;
+    prov:wasDerivedFrom d:D2006_54_art2_1_b .
+
+d:T_FinalitaLegittima a t3:TestGiuridico ; rdfs:label "Finalità legittima; adeguatezza e necessità"@it ;
+    t3:incorpora d:R_GiustificazioneOggettiva .
+
+# -----------------------------------------------------------------------------
+# Caso 1: Coleman (discriminazione per associazione)
+# -----------------------------------------------------------------------------
+d:Fat_Disabilita a t3:FattoreProtetto ; rdfs:label "Disabilità"@it .
+d:SigraColeman   a la:Natural_Person ; rdfs:label "S. Coleman (ricorrente)"@it .
+d:FiglioColeman  a la:Natural_Person ; rdfs:label "Figlio della ricorrente"@it ;
+    t3:possiedeCaratteristica d:Fat_Disabilita .
+d:Caso_Coleman a t3:Caso ; rdfs:label "Caso Coleman"@it ;
+    t3:personaLesa d:SigraColeman ;
+    t3:eQualificatoCome d:F_DiscrAssociazione ;
+    t3:decisoDa d:Coleman .
+d:Fat_Disabilita t3:fondaLaDistinzione d:Caso_Coleman .
+d:F_DiscrAssociazione t3:eFondataSu d:Fat_Disabilita .
+d:Coleman t3:elabora d:F_DiscrAssociazione ; t3:interpreta d:D2000_78_art2 .
+d:A_Coleman a t3:Asserzione ;
+    t3:soggetto d:Coleman ; t3:predicato t3:elabora ; t3:oggetto d:F_DiscrAssociazione ;
+    t3:statoEpistemico t3:SpecificatoDallaGiurisprudenza ;
+    prov:wasDerivedFrom d:Coleman ;
+    rdfs:comment "Punti 38, 50-51 e 56."@it .
+
+# -----------------------------------------------------------------------------
+# Caso 2: Test-Achats (deroga e invalidità con effetto da una data)
+# -----------------------------------------------------------------------------
+d:Fat_Sesso a t3:FattoreProtetto ; rdfs:label "Sesso"@it .
+d:N_PremiUnisex a t3:NucleoDiTutela ;
+    rdfs:label "Divieto di usare il sesso come fattore di calcolo di premi e prestazioni"@it ;
+    t3:eEspressoDa d:D2004_113_art5_1 ;
+    t3:eFormalizzatoDa d:R_PremiUnisex .
+d:R_PremiUnisex a lrmlmm:PrescriptiveStatement ; rdfs:label "Divieto di premi differenziati per sesso"@it ;
+    t3:haSpecificazioneDeontica d:DS_PremiUnisex .
+d:DS_PremiUnisex a lrmlmm:Prohibition ; lrmlmm:Bearer d:Assicuratore .
+
+d:D2004_113_art5_2 t3:derogaA d:D2004_113_art5_1 .
+d:R_DerogaAttuariale a lrmlmm:PrescriptiveStatement , t3:Eccezione ;
+    rdfs:label "Deroga attuariale (art. 5, par. 2)"@it ;
+    t3:haSpecificazioneDeontica d:DS_DerogaAttuariale ;
+    t3:eEccezioneA d:R_PremiUnisex .
+d:DS_DerogaAttuariale a lrmlmm:Permission ; lrmlmm:Bearer d:LegislatoreOStato .
+d:OV_DerogaAttuariale a lrmlmm:Override ;
+    lrmlmm:over d:R_DerogaAttuariale ; lrmlmm:under d:R_PremiUnisex .
+d:A_DerogaAttuariale a t3:Asserzione ;
+    t3:soggetto d:R_DerogaAttuariale ; t3:predicato t3:eEccezioneA ; t3:oggetto d:R_PremiUnisex ;
+    t3:statoEpistemico t3:EspressoNellaFonte ;
+    t3:condizione "il sesso è un fattore determinante nella valutazione dei rischi, sulla base di dati attuariali e statistici pertinenti e accurati" ;
+    t3:validaFino "2012-12-20T00:00:00Z"^^xsd:dateTime ;
+    prov:wasDerivedFrom d:D2004_113_art5_2 .
+
+d:TestAchats t3:dichiaraInvalida d:D2004_113_art5_2 .
+d:Ann_TestAchats a tm:Annulment ;
+    rdfs:label "Invalidità dell'art. 5, par. 2, dir. 2004/113/CE"@it ;
+    t3:realizzataDa d:TestAchats ; t3:incideSu d:D2004_113_art5_2 .
+d:A_TestAchats a t3:Asserzione ;
+    t3:soggetto d:TestAchats ; t3:predicato t3:dichiaraInvalida ; t3:oggetto d:D2004_113_art5_2 ;
+    t3:statoEpistemico t3:EspressoNellaFonte ;
+    t3:validaDa "2012-12-21T00:00:00Z"^^xsd:dateTime ;
+    prov:wasDerivedFrom d:TestAchats .
+
+# -----------------------------------------------------------------------------
+# Caso 3: Parris (combinazione di fattori: collegamento escluso)
+# -----------------------------------------------------------------------------
+d:Fat_OrientamentoSessuale a t3:FattoreProtetto ; rdfs:label "Orientamento sessuale"@it .
+d:Fat_Eta a t3:FattoreProtetto ; rdfs:label "Età"@it .
+d:F_DiscrIntersezionale t3:eFondataSu d:Fat_OrientamentoSessuale , d:Fat_Eta .
+
+d:N_Divieto2000_78 a t3:NucleoDiTutela ;
+    rdfs:label "Divieto di discriminazione nell'occupazione (dir. 2000/78/CE)"@it ;
+    t3:eEspressoDa d:D2000_78_art2 .
+d:N_ParitaRetributiva t3:eEspressoDa d:D2023_970_art3_2_e .
+
+# Il collegamento escluso NON è asserito come tripla diretta: esiste solo
+# come asserzione qualificata, con stato e provenienza.
+d:A_Parris a t3:Asserzione ;
+    t3:soggetto d:N_Divieto2000_78 ; t3:predicato t3:proteggeContro ; t3:oggetto d:F_DiscrIntersezionale ;
+    t3:statoEpistemico t3:EsclusoDallaGiurisprudenza ;
+    prov:wasDerivedFrom d:Parris ;
+    rdfs:comment "Punto 80."@it .
+
+d:N_ParitaRetributiva t3:proteggeContro d:F_DiscrIntersezionale .
+d:A_Dir2023_970 a t3:Asserzione ;
+    t3:soggetto d:N_ParitaRetributiva ; t3:predicato t3:proteggeContro ; t3:oggetto d:F_DiscrIntersezionale ;
+    t3:statoEpistemico t3:EspressoNellaFonte ;
+    t3:validaDa "2023-06-06T00:00:00Z"^^xsd:dateTime ;
+    prov:wasDerivedFrom d:D2023_970_art3_2_e ;
+    rdfs:comment "Data di entrata in vigore della direttiva; termine di recepimento 7 giugno 2026."@it .

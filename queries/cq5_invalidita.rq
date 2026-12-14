@@ -1,0 +1,9 @@
+# CQ5 - Quali disposizioni sono state dichiarate invalide, da quale decisione e con effetto da quando?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX tm: <http://www.estrellaproject.org/lkif-core/time-modification.owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?disposizione ?decisione ?conEffettoDal ?modificazioneLKIF WHERE {
+  ?f t3:dichiaraInvalida ?d . ?d rdfs:label ?disposizione . ?f rdfs:label ?decisione .
+  OPTIONAL { ?a a t3:Asserzione ; t3:soggetto ?f ; t3:oggetto ?d ; t3:validaDa ?conEffettoDal }
+  OPTIONAL { ?m a tm:Annulment ; t3:incideSu ?d . BIND(STRAFTER(STR(?m), "#") AS ?modificazioneLKIF) }
+}

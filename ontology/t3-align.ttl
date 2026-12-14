@@ -1,0 +1,289 @@
+@prefix t3:     <https://w3id.org/t3-align#> .
+@prefix norm:   <http://www.estrellaproject.org/lkif-core/norm.owl#> .
+@prefix expr:   <http://www.estrellaproject.org/lkif-core/expression.owl#> .
+@prefix la:     <http://www.estrellaproject.org/lkif-core/legal-action.owl#> .
+@prefix tm:     <http://www.estrellaproject.org/lkif-core/time-modification.owl#> .
+@prefix lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+
+# =============================================================================
+# T3-align — Allineamento della Tavola 3 (tesi di dottorato di M. Tamborini,
+# cap. V, Sez. II) a LKIF-Core e al metamodello LegalRuleML.
+#
+# Due livelli:
+#   - livello concettuale: le classi della Tavola 3 sono sottoclassi di
+#     concetti di LKIF-Core (fonte, espressione, norma, qualificazione,
+#     ente pubblico, modificazione);
+#   - livello delle regole: i nuclei di tutela sono formalizzati da statement
+#     LegalRuleML con specificazione deontica (titolare e controparte),
+#     eccezioni con prevalenza (Override) e riparazione.
+# I predicati della Tavola 3 sono conservati come etichette (skos:altLabel):
+# il lessico può cambiare, mentre l'ancoraggio e gli assiomi restano.
+# =============================================================================
+
+<https://w3id.org/t3-align> a owl:Ontology ;
+    dct:title "T3-align: allineamento della Tavola 3 a LKIF-Core e LegalRuleML"@it ;
+    dct:creator "Marta Tamborini" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.1.0" ;
+    owl:imports <http://www.estrellaproject.org/lkif-core/lkif-core.owl> ,
+                <http://www.estrellaproject.org/lkif-core/time-modification.owl> ,
+                <https://w3id.org/t3-align/lrml-mm-subset> .
+
+# -----------------------------------------------------------------------------
+# 1. Livello concettuale: classi della Tavola 3 ancorate a LKIF-Core
+# -----------------------------------------------------------------------------
+
+t3:FonteGiuridica a owl:Class ;
+    rdfs:label "Fonte giuridica"@it ;
+    rdfs:subClassOf norm:Legal_Source .
+
+t3:Disposizione a owl:Class ;
+    rdfs:label "Disposizione giuridica"@it ;
+    rdfs:comment "Enunciato normativo, distinto dal contenuto che ne è ricavato (Crisafulli)."@it ;
+    rdfs:subClassOf norm:Legal_Expression .
+
+t3:NucleoDiTutela a owl:Class ;
+    rdfs:label "Nucleo di tutela"@it ;
+    rdfs:comment "Contenuto normativo ricavato per interpretazione da una o più disposizioni."@it ;
+    rdfs:subClassOf norm:Norm .
+
+t3:FattoreProtetto a owl:Class ;
+    rdfs:label "Fattore / circostanza protetta"@it ;
+    rdfs:comment "Criterio con cui la norma qualifica il trattamento, non qualità della persona (Coleman)."@it ;
+    rdfs:subClassOf expr:Qualification .
+
+t3:FattispecieDiscriminatoria a owl:Class ;
+    rdfs:label "Fattispecie discriminatoria"@it ;
+    rdfs:comment "Tipo di condotta che un nucleo di tutela esclude (LKIF: Disallowed)."@it ;
+    rdfs:subClassOf norm:Disallowed .
+
+t3:Caso a owl:Class ;
+    rdfs:label "Caso concreto"@it ;
+    rdfs:comment "Situazione concreta che una fattispecie qualifica; classe aggiunta all'esito del § 4.1."@it .
+
+t3:ElementoDellaFattispecie a owl:Class ;
+    rdfs:label "Elemento della fattispecie"@it .
+
+t3:TestGiuridico a owl:Class ;
+    rdfs:label "Test giuridico"@it ;
+    rdfs:comment "Concetto proprio del dominio: in LKIF-Core Legal_Doctrine è un tipo di fonte e non un'operazione valutativa."@it .
+
+t3:Eccezione a owl:Class ;
+    rdfs:label "Eccezione / giustificazione"@it ;
+    rdfs:comment "Regola che, alle condizioni dichiarate, prevale su un'altra (LegalRuleML: Override)."@it ;
+    rdfs:subClassOf lrmlmm:RuleStatement .
+
+t3:MisuraDiEguaglianzaSostanziale a owl:Class ;
+    rdfs:label "Misura di eguaglianza sostanziale"@it .
+
+t3:AmbitoMateriale a owl:Class ;
+    rdfs:label "Ambito materiale"@it ;
+    rdfs:comment "Concetto proprio del dominio: nessuno dei due modelli di riferimento rappresenta l'ambito di applicazione materiale."@it .
+
+t3:StereotipoDiGenere a owl:Class ;
+    rdfs:label "Stereotipo di genere"@it .
+
+t3:Rimedio a owl:Class ;
+    rdfs:label "Rimedio / garanzia"@it .
+
+t3:RimedioRiparatorio a owl:Class ;
+    rdfs:label "Rimedio riparatorio (risarcimento, cessazione, rimozione degli effetti)"@it ;
+    rdfs:subClassOf t3:Rimedio , lrmlmm:ReparationStatement .
+
+t3:PotereDiAzione a owl:Class ;
+    rdfs:label "Tutela giurisdizionale come potere di agire"@it ;
+    rdfs:subClassOf t3:Rimedio , norm:Action_Power .
+
+t3:Istituzione a owl:Class ;
+    rdfs:label "Istituzione / interprete"@it ;
+    rdfs:subClassOf la:Public_Body .
+
+t3:StatoEpistemico a owl:Class ;
+    rdfs:label "Stato epistemico della relazione"@it ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( t3:EspressoNellaFonte t3:RicavatoPerInterpretazione
+        t3:SpecificatoDallaGiurisprudenza t3:EsclusoDallaGiurisprudenza t3:RelazioneMetodologica t3:DaVerificare ) ] .
+
+t3:Asserzione a owl:Class ;
+    rdfs:label "Asserzione qualificata"@it ;
+    rdfs:comment "Reificazione di una relazione della Tavola 3, per attribuirle stato epistemico, provenienza, condizione e validità."@it ;
+    rdfs:subClassOf prov:Entity .
+
+prov:Entity a owl:Class .
+
+# --- Disgiunzioni (assiomi propri del modello) --------------------------------
+
+[] a owl:AllDisjointClasses ;
+   owl:members ( t3:FattoreProtetto la:Natural_Person t3:Caso ) .
+
+t3:FattispecieDiscriminatoria owl:disjointWith t3:Caso .
+t3:FonteGiuridica owl:disjointWith t3:Disposizione , t3:NucleoDiTutela .
+t3:Disposizione  owl:disjointWith t3:NucleoDiTutela .
+
+# -----------------------------------------------------------------------------
+# 2. Relazioni: predicati della Tavola 3 come sotto-proprietà di poche
+#    relazioni generali, con dominio, codominio e inverse dichiarati
+# -----------------------------------------------------------------------------
+
+# Fonte -> disposizione (LKIF: un Medium "bears" espressioni)
+t3:comprende a owl:ObjectProperty ;
+    rdfs:label "comprende (fonte → disposizione)"@it ;
+    skos:altLabel "appartiene_a (inversa)"@it ;
+    rdfs:subPropertyOf expr:bears ;
+    rdfs:domain t3:FonteGiuridica ; rdfs:range t3:Disposizione ;
+    owl:inverseOf t3:appartieneA .
+t3:appartieneA a owl:ObjectProperty ; rdfs:label "appartiene_a"@it .
+
+# Disposizione -> nucleo
+t3:esprime a owl:ObjectProperty ;
+    rdfs:label "esprime"@it ;
+    rdfs:comment "Sostituisce 'contiene': la disposizione è l'enunciato sul quale si esercita l'interpretazione."@it ;
+    rdfs:domain t3:Disposizione ; rdfs:range t3:NucleoDiTutela ;
+    owl:inverseOf t3:eEspressoDa .
+t3:eEspressoDa a owl:ObjectProperty ; rdfs:label "è_espresso_da"@it .
+
+# Fonte -> fonte (rapporti di produzione)
+t3:rapportoFraFonti a owl:ObjectProperty ;
+    rdfs:label "rapporto fra fonti"@it ;
+    rdfs:domain t3:FonteGiuridica ; rdfs:range t3:FonteGiuridica .
+t3:recepisce a owl:ObjectProperty ; rdfs:subPropertyOf t3:rapportoFraFonti ; rdfs:label "recepisce"@it .
+t3:attua     a owl:ObjectProperty ; rdfs:subPropertyOf t3:rapportoFraFonti ; rdfs:label "attua"@it .
+t3:rafforza  a owl:ObjectProperty ; rdfs:subPropertyOf t3:rapportoFraFonti ; rdfs:label "rafforza"@it .
+t3:corrispondeA a owl:ObjectProperty ; rdfs:subPropertyOf t3:rapportoFraFonti ; rdfs:label "corrisponde_a"@it ;
+    rdfs:comment "Il tipo di corrispondenza è registrato sull'asserzione (t3:tipoDiCorrispondenza)."@it .
+
+# Contenuto -> contenuto
+t3:specifica a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "specifica"@it ;
+    owl:inverseOf t3:eSpecificatoDa .
+t3:eSpecificatoDa a owl:ObjectProperty ; rdfs:label "è_specificato_da"@it .
+
+# Giurisprudenza -> contenuto (attività degli interpreti)
+t3:determinaIlSignificato a owl:ObjectProperty ;
+    rdfs:label "determina il significato"@it ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( t3:FonteGiuridica t3:Istituzione ) ] .
+t3:interpreta a owl:ObjectProperty ; rdfs:subPropertyOf t3:determinaIlSignificato ;
+    rdfs:label "interpreta"@it ;
+    rdfs:comment "Non allineata a tm:Interpretation, che in LKIF-Core designa la modificazione del significato da parte dell'autore o di un attore sovraordinato."@it ;
+    owl:inverseOf t3:eInterpretataDa .
+t3:eInterpretataDa a owl:ObjectProperty ; rdfs:label "è_interpretata_da"@it .
+t3:elabora a owl:ObjectProperty ; rdfs:subPropertyOf t3:determinaIlSignificato ;
+    rdfs:label "elabora"@it ;
+    rdfs:comment "La corte enuclea una nozione che il testo non formula."@it .
+t3:applica a owl:ObjectProperty ; rdfs:subPropertyOf t3:determinaIlSignificato ; rdfs:label "applica"@it .
+
+# Invalidità (LKIF: tm:Annulment)
+t3:dichiaraInvalida a owl:ObjectProperty ;
+    rdfs:label "dichiara_invalida"@it ;
+    rdfs:domain t3:FonteGiuridica ; rdfs:range t3:Disposizione ;
+    rdfs:seeAlso tm:Annulment .
+t3:realizzataDa a owl:ObjectProperty ;
+    rdfs:label "modificazione realizzata da"@it ;
+    rdfs:domain tm:Modification ; rdfs:range t3:FonteGiuridica .
+t3:incideSu a owl:ObjectProperty ;
+    rdfs:label "modificazione che incide su"@it ;
+    rdfs:domain tm:Modification ; rdfs:range t3:Disposizione .
+
+# Nucleo -> fattispecie (LKIF: una norma "disallows")
+t3:proteggeContro a owl:ObjectProperty ;
+    rdfs:label "protegge_contro"@it ;
+    rdfs:subPropertyOf norm:disallows ;
+    rdfs:domain t3:NucleoDiTutela ; rdfs:range t3:FattispecieDiscriminatoria .
+
+# Fattore (LKIF: una qualificazione "qualifies")
+t3:fondaLaDistinzione a owl:ObjectProperty ;
+    rdfs:label "fonda_la_distinzione"@it ;
+    rdfs:subPropertyOf expr:qualifies ;
+    rdfs:domain t3:FattoreProtetto ; rdfs:range t3:Caso .
+t3:eFondataSu a owl:ObjectProperty ;
+    rdfs:label "è_fondata_su"@it ;
+    rdfs:domain t3:FattispecieDiscriminatoria ; rdfs:range t3:FattoreProtetto .
+
+# Caso
+t3:eQualificatoCome a owl:ObjectProperty ;
+    rdfs:label "è qualificato come"@it ;
+    rdfs:domain t3:Caso ; rdfs:range t3:FattispecieDiscriminatoria .
+t3:personaLesa a owl:ObjectProperty ;
+    rdfs:label "persona lesa"@it ;
+    rdfs:domain t3:Caso ; rdfs:range la:Natural_Person .
+t3:possiedeCaratteristica a owl:ObjectProperty ;
+    rdfs:label "possiede la caratteristica"@it ;
+    rdfs:domain la:Natural_Person ; rdfs:range t3:FattoreProtetto .
+t3:decisoDa a owl:ObjectProperty ;
+    rdfs:label "deciso da"@it ;
+    rdfs:domain t3:Caso ; rdfs:range t3:FonteGiuridica .
+
+# Elementi, test, ambito
+t3:eElementoDi a owl:ObjectProperty ; rdfs:label "è_elemento_di"@it ;
+    rdfs:domain t3:ElementoDellaFattispecie ; rdfs:range t3:FattispecieDiscriminatoria .
+t3:valuta a owl:ObjectProperty ; rdfs:label "valuta"@it ;
+    rdfs:domain t3:TestGiuridico ; rdfs:range t3:ElementoDellaFattispecie .
+t3:incorpora a owl:ObjectProperty ; rdfs:label "incorpora"@it ;
+    rdfs:domain t3:TestGiuridico ; rdfs:range t3:Eccezione .
+t3:siApplicaIn a owl:ObjectProperty ; rdfs:label "si_applica_in"@it ;
+    rdfs:range t3:AmbitoMateriale .
+t3:eRilevantePer a owl:ObjectProperty ; rdfs:label "è_rilevante_per"@it .
+
+# Eccezioni (livello delle regole: lrmlmm:Override con over/under)
+t3:eEccezioneA a owl:ObjectProperty ;
+    rdfs:label "è_eccezione_a"@it ;
+    rdfs:domain t3:Eccezione ; rdfs:range lrmlmm:RuleStatement ;
+    rdfs:comment "Ogni asserzione deve essere accompagnata da un lrmlmm:Override (verificato dalla CQ 3)."@it .
+t3:derogaA a owl:ObjectProperty ; rdfs:label "deroga_a"@it ;
+    rdfs:range t3:Disposizione .
+
+# Misure di eguaglianza sostanziale
+t3:eAutorizzataDa a owl:ObjectProperty ; rdfs:label "è_autorizzata_da"@it ;
+    rdfs:domain t3:MisuraDiEguaglianzaSostanziale ; rdfs:range lrmlmm:PrescriptiveStatement .
+
+# Rimedi e istituzioni
+t3:rimediaA a owl:ObjectProperty ; rdfs:label "rimedia_a"@it ;
+    rdfs:domain t3:Rimedio ; rdfs:range t3:FattispecieDiscriminatoria .
+t3:assicura a owl:ObjectProperty ; rdfs:label "assicura"@it ;
+    rdfs:domain t3:Istituzione ; rdfs:range t3:Rimedio .
+
+# -----------------------------------------------------------------------------
+# 3. Ponte fra i due livelli
+# -----------------------------------------------------------------------------
+
+t3:eFormalizzatoDa a owl:ObjectProperty ;
+    rdfs:label "è formalizzato da"@it ;
+    rdfs:comment "Collega un nucleo di tutela (LKIF: Norm) agli statement LegalRuleML che lo rendono come regola."@it ;
+    rdfs:domain t3:NucleoDiTutela ; rdfs:range lrmlmm:RuleStatement .
+
+t3:haSpecificazioneDeontica a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "ha specificazione deontica"@it ;
+    rdfs:comment "Abbrevia, per l'interrogazione, il rapporto fra uno statement prescrittivo e la specificazione deontica della sua conclusione."@it ;
+    rdfs:domain lrmlmm:PrescriptiveStatement ; rdfs:range lrmlmm:DeonticSpecification .
+
+# -----------------------------------------------------------------------------
+# 4. Asserzioni qualificate (stato epistemico, provenienza, condizione, tempo)
+# -----------------------------------------------------------------------------
+
+t3:soggetto a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain t3:Asserzione .
+t3:oggetto  a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain t3:Asserzione .
+t3:predicato a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain t3:Asserzione .
+t3:statoEpistemico a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "stato epistemico"@it ;
+    rdfs:domain t3:Asserzione ; rdfs:range t3:StatoEpistemico .
+prov:wasDerivedFrom a owl:ObjectProperty .
+t3:condizione a owl:DatatypeProperty ; rdfs:domain t3:Asserzione ; rdfs:range xsd:string .
+t3:tipoDiCorrispondenza a owl:DatatypeProperty ; rdfs:domain t3:Asserzione ; rdfs:range xsd:string .
+t3:validaDa  a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:range xsd:dateTime .
+t3:validaFino a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:range xsd:dateTime .
+
+t3:EspressoNellaFonte a t3:StatoEpistemico ; rdfs:label "espresso nella fonte"@it .
+t3:RicavatoPerInterpretazione a t3:StatoEpistemico ; rdfs:label "ricavato per interpretazione"@it .
+t3:SpecificatoDallaGiurisprudenza a t3:StatoEpistemico ; rdfs:label "specificato dalla giurisprudenza"@it .
+t3:EsclusoDallaGiurisprudenza a t3:StatoEpistemico ; rdfs:label "escluso dalla giurisprudenza"@it .
+t3:RelazioneMetodologica a t3:StatoEpistemico ; rdfs:label "relazione metodologica della ricerca"@it .
+t3:DaVerificare a t3:StatoEpistemico ; rdfs:label "da verificare"@it .
+
+[] a owl:AllDifferent ;
+   owl:distinctMembers ( t3:EspressoNellaFonte t3:RicavatoPerInterpretazione t3:SpecificatoDallaGiurisprudenza
+                         t3:EsclusoDallaGiurisprudenza t3:RelazioneMetodologica t3:DaVerificare ) .

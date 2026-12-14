@@ -1,0 +1,11 @@
+# CQ4 - Quali collegamenti la giurisprudenza ha escluso, e da quale decisione?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?soggetto ?predicato ?oggetto ?stato ?decisione WHERE {
+  ?a a t3:Asserzione ; t3:soggetto ?s ; t3:predicato ?p ; t3:oggetto ?o ;
+     t3:statoEpistemico ?st ; prov:wasDerivedFrom ?fonte .
+  ?o rdfs:label ?oggetto . ?s rdfs:label ?soggetto . ?st rdfs:label ?stato . ?fonte rdfs:label ?decisione .
+  BIND(STRAFTER(STR(?p), "#") AS ?predicato)
+  FILTER EXISTS { ?a2 a t3:Asserzione ; t3:oggetto ?o ; t3:statoEpistemico t3:EsclusoDallaGiurisprudenza }
+} ORDER BY ?stato

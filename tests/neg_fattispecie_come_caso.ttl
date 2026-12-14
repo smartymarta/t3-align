@@ -1,0 +1,4 @@
+# Atteso: INCOERENTE. Il tipo normativo (fattispecie) e la situazione concreta (caso) sono disgiunti.
+@prefix t3: <https://w3id.org/t3-align#> .
+@prefix x: <https://w3id.org/t3-align/test#> .
+x:c a t3:FattispecieDiscriminatoria , t3:Caso .

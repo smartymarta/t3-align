@@ -1,0 +1,13 @@
+# CQ3 - Quali eccezioni prevalgono su quale regola, a quale condizione, e ogni eccezione ha il suo Override?
+PREFIX t3: <https://w3id.org/t3-align#>
+PREFIX lrmlmm: <http://docs.oasis-open.org/legalruleml/ns/v1.0/metamodel#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?eccezione ?regola ?override ?condizione ?validaFino WHERE {
+  ?e t3:eEccezioneA ?r .
+  OPTIONAL { ?e rdfs:label ?el } BIND(COALESCE(?el, STRAFTER(STR(?e), "#")) AS ?eccezione)
+  OPTIONAL { ?r rdfs:label ?rl } BIND(COALESCE(?rl, STRAFTER(STR(?r), "#")) AS ?regola)
+  OPTIONAL { ?o a lrmlmm:Override ; lrmlmm:over ?e ; lrmlmm:under ?r }
+  BIND(IF(BOUND(?o), STRAFTER(STR(?o), "#"), "MANCANTE") AS ?override)
+  OPTIONAL { ?a a t3:Asserzione ; t3:soggetto ?e ; t3:oggetto ?r .
+             OPTIONAL { ?a t3:condizione ?condizione } OPTIONAL { ?a t3:validaFino ?validaFino } }
+} ORDER BY ?regola
