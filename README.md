@@ -1,6 +1,6 @@
 # T3-align
 
-Allineamento della Tavola 3 della tesi di dottorato di Marta Tamborini
+Allineamento della Tavola 3 della tesi di dottorato di Marta Annamaria Tamborini
 (*Mediazione algoritmica, eguaglianza e linguaggio. Validare la conformità normativa
 nella progettazione dell'IA*, Università degli Studi di Milano, cap. V, Sez. II)
 a due risorse codificate:
@@ -11,8 +11,8 @@ a due risorse codificate:
   delle regole: statement prescrittivi e costitutivi, specificazioni deontiche con
   titolare e controparte, eccezioni con prevalenza (*Override*), riparazione.
 
-Il modulo non è un'ontologia del diritto antidiscriminatorio. Rende verificabile la
-rappresentazione proposta nella tesi: i predicati della Tavola 3 restano come etichette,
+Il modulo non è un'ontologia del diritto antidiscriminatorio ma intende rendere verificabile la
+rappresentazione proposta nella tesi e cioè che i predicati espressi nella Tavola 3 restano come etichette,
 mentre classi e relazioni sono ancorate ai concetti dei due modelli e sottoposte agli
 assiomi che ne derivano.
 
@@ -24,7 +24,7 @@ assiomi che ne derivano.
 | `ontology/lrml-mm-subset.ttl` | Classi e proprietà del metamodello LegalRuleML usate, ridichiarate in OWL 2 con gli IRI ufficiali |
 | `data/casi.ttl` | Fonti, tipizzazione deontica dei nuclei di tutela, casi *Coleman*, *Test-Achats*, *Parris* |
 | `queries/*.rq` | Sette *competency questions* in SPARQL |
-| `tests/neg_*.ttl` | Test negativi: ciascuno deve rendere il modello incoerente |
+| `tests/neg_*.ttl` | Test negativi: ciascuno mira a rendere il modello incoerente |
 | `scripts/check.py` | Carica i moduli, esegue HermiT, interroga il grafo inferito |
 | `risultati/` | Esito delle interrogazioni e dei test sulla versione rilasciata |
 
