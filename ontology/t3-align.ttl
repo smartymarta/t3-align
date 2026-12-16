@@ -20,7 +20,7 @@
 #     concetti di LKIF-Core (fonte, espressione, norma, qualificazione,
 #     ente pubblico, modificazione);
 #   - livello delle regole: i nuclei di tutela sono formalizzati da statement
-#     LegalRuleML con specificazione deontica (titolare e controparte),
+#     LegalRuleML con specificazione deontica (destinatario primario e parte correlata),
 #     eccezioni con prevalenza (Override) e riparazione.
 # I predicati della Tavola 3 sono conservati come etichette (skos:altLabel):
 # il lessico può cambiare, mentre l'ancoraggio e gli assiomi restano.
