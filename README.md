@@ -1,18 +1,18 @@
 # T3-align
 
-Allineamento della Tavola 3 della tesi di dottorato di Marta Annamaria Tamborini
-(*Mediazione algoritmica, eguaglianza e linguaggio. Validare la conformità normativa
-nella progettazione dell'IA*, Università degli Studi di Milano, cap. V, Sez. II)
+Allineamento della Tavola 3 della tesi di dottorato di Marta Tamborini
+(*Mediazione algoritmica, eguaglianza e linguaggio. Rendere verificabile la tutela
+antidiscriminatoria nella progettazione dell'IA*, Università degli Studi di Milano, cap. V, Sez. II)
 a due risorse codificate:
 
 - **LKIF-Core** (ESTRELLA, v1.1; CC BY 4.0) per il livello concettuale:
   fonte, espressione, norma, qualificazione, ente pubblico, modificazione;
 - **LegalRuleML Core Specification 1.0** (OASIS Standard, 30 agosto 2021) per il livello
   delle regole: statement prescrittivi e costitutivi, specificazioni deontiche con
-  titolare e controparte, eccezioni con prevalenza (*Override*), riparazione.
+  destinatario primario e parte correlata, eccezioni con prevalenza (*Override*), riparazione.
 
-Il modulo non è un'ontologia del diritto antidiscriminatorio ma intende rendere verificabile la
-rappresentazione proposta nella tesi e cioè che i predicati espressi nella Tavola 3 restano come etichette,
+Il modulo non è un'ontologia del diritto antidiscriminatorio. Rende verificabile la
+rappresentazione proposta nella tesi: i predicati della Tavola 3 restano come etichette,
 mentre classi e relazioni sono ancorate ai concetti dei due modelli e sottoposte agli
 assiomi che ne derivano.
 
@@ -24,7 +24,7 @@ assiomi che ne derivano.
 | `ontology/lrml-mm-subset.ttl` | Classi e proprietà del metamodello LegalRuleML usate, ridichiarate in OWL 2 con gli IRI ufficiali |
 | `data/casi.ttl` | Fonti, tipizzazione deontica dei nuclei di tutela, casi *Coleman*, *Test-Achats*, *Parris* |
 | `queries/*.rq` | Sette *competency questions* in SPARQL |
-| `tests/neg_*.ttl` | Test negativi: ciascuno mira a rendere il modello incoerente |
+| `tests/neg_*.ttl` | Test negativi: ciascuno deve rendere il modello incoerente |
 | `scripts/check.py` | Carica i moduli, esegue HermiT, interroga il grafo inferito |
 | `risultati/` | Esito delle interrogazioni e dei test sulla versione rilasciata |
 
@@ -54,7 +54,7 @@ bash scripts/run_tests.sh              # test negativi
 Le scelte sono commentate accanto alle istanze in `data/casi.ttl` e discusse nella tesi
 (cap. V, § 4.2). Le principali:
 
-- il fattore protetto è una qualificazione del trattamento, non una caratteristica della persona;
+- il fattore protetto è il criterio in base al quale la norma distingue e non coincide con la persona: una persona può possederlo (`t3:possiedeCaratteristica`), ma la distinzione può fondarsi su un fattore che la persona lesa non possiede (caso *Coleman*);
 - il test giuridico e l'ambito materiale restano concetti propri del dominio;
 - *interpreta* non è allineata a `tm:Interpretation`, che in LKIF-Core designa la
   modificazione del significato da parte dell'autore o di un attore sovraordinato;
